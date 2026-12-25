@@ -97,7 +97,7 @@
   function metti(rosso) {
     document.documentElement.classList.toggle('rosso', rosso);
     if (spot) spot.src = rosso ? fotoRossa : fotoBlu;
-    bottone.textContent = rosso ? '🔵 Tema blu' : '🔴 Tema rosso';
+    bottone.textContent = rosso ? ' Tema blu' : ' Tema rosso';
     try { localStorage.setItem('colore', rosso ? 'rosso' : 'blu'); } catch (e) {}
   }
 
