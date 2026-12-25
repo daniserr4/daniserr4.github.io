@@ -50,6 +50,7 @@
       <a href="{{ '/about/' | relative_url }}">About me</a>
       <a href="https://github.com/daniserr4">GitHub</a>
       <a href="https://instagram.com/daniloserra_">Instagram</a>
+      <a href="{{ '/playlist/' | relative_url }}">Playlist</a>
     </nav>
     <div class="corpo">
       <aside>
@@ -84,6 +85,16 @@
   html.rosso nav a:hover { color: #fff;
     background: linear-gradient(180deg, #ff9f9f 0 48%, #c41f1f 50%, #f04f4f); }
   html.rosso .nastro { background: linear-gradient(180deg, #e87f7f 0 48%, #730b0b 50%, #ab2f2f); }
+      html.rosso .nastro { background: linear-gradient(180deg, #e87f7f 0 48%, #730b0b 50%, #ab2f2f); }
+
+  #colore {
+    position: fixed; right: 12px; bottom: 12px; z-index: 1000;
+    padding: 8px 14px; font-weight: bold; font-size: 11px;
+    border: 1px solid #8894a8; border-radius: 20px;
+    background: linear-gradient(180deg, #fff 0 48%, #cdd6e3 50%, #eef2f7);
+    box-shadow: 0 3px 8px #0005;
+  }
+</style>
 </style>
 
 <script>
@@ -92,7 +103,8 @@
   const spot = document.querySelector('aside img');
   const bottone = document.createElement('a');
   bottone.href = '#';
-  document.querySelector('nav').appendChild(bottone);
+  bottone.id = 'colore';
+document.body.appendChild(bottone);
 
   function metti(rosso) {
     document.documentElement.classList.toggle('rosso', rosso);
