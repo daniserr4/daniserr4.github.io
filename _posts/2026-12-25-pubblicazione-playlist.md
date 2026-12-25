@@ -8,6 +8,8 @@ ciao ragazzi! dato che volevo rendere effettivamente mio il sito ho pubblicato l
 
 fatemi sapere cosa ne pensate della roba che ascolto, ovviamente non c'è tutto cercherò di aggiornarla spesso
 
+👉 [ascolta la playlist]({{ '/playlist/' | relative_url }})
+
 buon natale ancora
 
 big luvv 
