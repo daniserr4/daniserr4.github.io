@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "playlist pubblicata!"
-image: /immagini/musica.png
+image: /immagini/itunes1.ico
 ---
 
 ciao ragazzi! dato che volevo rendere effettivamente mio il sito ho pubblicato la mia playlist, sia su spotify che su apple music, dato che non faccio differenze
