@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "playlist pubblicata!"
+title: "musicas"
 image: /immagini/itunes1.ico
 ---
 
