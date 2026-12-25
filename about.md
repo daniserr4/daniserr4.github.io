@@ -3,11 +3,6 @@ layout: default
 title: About me
 permalink: /about/
 ---
----
-layout: default
-title: About me
-permalink: /about/
----
 
 Ciao! Sono Danilo, uno studente di informatica.
 
