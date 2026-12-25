@@ -2,14 +2,11 @@
 layout: default
 ---
 <p>welcome to my amazing website</p>
-
+<h3>News</h3>
 {% for post in site.posts %}
-<p class="voce">
-  {% if post.image %}
-    <img class="anteprima" src="{{ post.image | relative_url }}" alt="">
-  {% else %}
-    <span class="icona">💾</span>
-  {% endif %}
-  <a href="{{ post.url | relative_url }}">{{ post.title }}</a> - {{ post.date | date: "%d/%m/%Y" }}
-</p>
+<div class="riga">
+  {% if post.image %}<img class="anteprima" src="{{ post.image | relative_url }}" alt="">{% endif %}
+  <b>{{ post.date | date: "%d/%m/%Y" }}</b>
+  <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+</div>
 {% endfor %}
