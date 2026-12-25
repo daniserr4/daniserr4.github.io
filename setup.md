@@ -19,5 +19,3 @@ Ecco con cosa smanetto.
 - **Editor:** Kate
 - **Browser:** Firefox, Brave
 
-### Screenshot
-![Il mio desktop](/immagini/setup.jpeg)
