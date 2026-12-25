@@ -1,20 +1,15 @@
 ---
 layout: default
 ---
+<p>welcome to my amazing website</p>
 
-<div class="home">
-  {{ content }}
-
-  <h1 class="page-heading">Posts</h1>
-
-  <ul class="post-list">
-    {% for post in site.posts %}
-    <li>
-      <span class="post-meta">{{ post.date | date: "%d/%m/%Y" }}</span>
-      <h3>
-        <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </h3>
-    </li>
-    {% endfor %}
-  </ul>
-</div>
+{% for post in site.posts %}
+<p class="voce">
+  {% if post.image %}
+    <img class="anteprima" src="{{ post.image | relative_url }}" alt="">
+  {% else %}
+    <span class="icona">💾</span>
+  {% endif %}
+  <a href="{{ post.url | relative_url }}">{{ post.title }}</a> - {{ post.date | date: "%d/%m/%Y" }}
+</p>
+{% endfor %}
