@@ -1,9 +1,57 @@
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- seo -%}
-  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
-  <link rel="icon" type="image/png" href="{{ '/favicon.jpg' | relative_url }}">
+  <link rel="icon" type="image/jpeg" href="{{ '/favicon.jpg' | relative_url }}">
   {%- feed_meta -%}
+
+  <style>
+    body { font-family: "Times New Roman", serif; background: #fff; color: #000; margin: 8px; max-width: 820px; }
+    a { color: #00e; }
+    a:visited { color: #551a8b; }
+    img { max-width: 100%; height: auto; }
+    .banner { display: inline-block; padding: 16px 40px; background: #c0c0c0; border: 4px outset #ddd;
+      font-size: 32px; font-weight: bold; color: #007; text-align: center; text-decoration: none; }
+    .banner:visited { color: #007; }
+    .voce { margin: 24px 0; }
+    .icona { font-size: 32px; }
+    .anteprima { width: 64px; height: 64px; object-fit: cover; border: 2px outset #ddd; margin-right: 6px; }
+
+    html.dark, .dark body { background: #121212; color: #e6e6e6; }
+    .dark a { color: #6cb6ff; }
+    .dark .banner { background: #333; border-color: #555; color: #6cb6ff; }
+
+    #tema { position: fixed; right: 16px; bottom: 16px; width: 48px; height: 48px; padding: 0;
+      border: 2px outset #ddd; background: #c0c0c0; cursor: pointer; }
+    #tema img { display: block; margin: auto; }
+  </style>
+
+  <script>
+    const root = document.documentElement;
+    let tema;
+    try { tema = localStorage.getItem('tema'); } catch (e) {}
+    if (!tema) tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.classList.toggle('dark', tema === 'dark');
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const b = document.createElement('button');
+      b.id = 'tema';
+      b.setAttribute('aria-label', 'Cambia tema');
+      const img = document.createElement('img');
+      img.width = 24;
+      img.height = 24;
+      img.alt = '';
+      b.appendChild(img);
+      const icona = () => img.src = root.classList.contains('dark')
+        ? "{{ '/immagini/lightmode.png' | relative_url }}"
+        : "{{ '/immagini/darkmode.png' | relative_url }}";
+      b.onclick = () => {
+        const scuro = root.classList.toggle('dark');
+        try { localStorage.setItem('tema', scuro ? 'dark' : 'light'); } catch (e) {}
+        icona();
+      };
+      icona();
+      document.body.appendChild(b);
+    });
+  </script>
 </head>
