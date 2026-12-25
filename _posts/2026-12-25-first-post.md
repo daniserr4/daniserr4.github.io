@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "primo post per provare un po"
+title: "first post"
 image: /immagini/vista_personalization.ico
 ---
 
