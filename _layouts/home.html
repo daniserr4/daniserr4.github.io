@@ -1,7 +1,24 @@
 ---
 layout: default
 ---
-<p>welcome to my amazing website</p>
+<p><b>Benvenuto su danilo@home!</b> Qui raccolgo progetti, esperimenti con Linux e cose a caso.</p>
+
+<div class="nastro">
+  <div>
+    <span>IN LAVORAZIONE ⚙ IN LAVORAZIONE ⚙ IN LAVORAZIONE ⚙ IN LAVORAZIONE ⚙&nbsp;</span>
+    <span aria-hidden="true">IN LAVORAZIONE ⚙ IN LAVORAZIONE ⚙ IN LAVORAZIONE ⚙ IN LAVORAZIONE ⚙&nbsp;</span>
+  </div>
+</div>
+
+<style>
+  .nastro { overflow: hidden; white-space: nowrap; margin: 12px 0; padding: 4px 0; font-weight: bold;
+    color: #fff; background: linear-gradient(180deg, #7fb2e8 0 48%, #0b3b73 50%, #2f6bab); }
+  .nastro > div { display: inline-block; animation: scorri 15s linear infinite; }
+  @keyframes scorri { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
+<ul>
+  <li>Questo sito, un pezzo alla volta</li>
+  </ul>
 <h3>News</h3>
 {% for post in site.posts %}
 <div class="riga">
