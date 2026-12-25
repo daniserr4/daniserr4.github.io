@@ -70,5 +70,44 @@
     </div>
     <footer>© 2026 Danilo Serra · made with Linux </footer>
   </div>
+  <style>
+  html.rosso body { color: #5c1010; }
+  html.rosso a { color: #a30f0f; }
+  html.rosso .sito { border-color: #6e1c1c; }
+  html.rosso header { background: linear-gradient(180deg, #ffffff66 0 48%, #ffffff00 50%),
+    linear-gradient(100deg, #3d0606, #ab2f2f 45%, #ffd8d8 70%, #ab2f2f); }
+  html.rosso header a { color: #fff; }
+  html.rosso .box h2 { color: #550b0b; background: linear-gradient(180deg, #ffffffb3 0 48%, #ffffff00 50%),
+    linear-gradient(105deg, #f6eeee 0 60%, #e87f7f 60%, #730b0b); }
+  html.rosso .riga { border-left-color: #730b0b;
+    background: linear-gradient(180deg, #fbf4f4 0 48%, #e6cfcf 50%, #f1e1e1); }
+  html.rosso nav a:hover { color: #fff;
+    background: linear-gradient(180deg, #ff9f9f 0 48%, #c41f1f 50%, #f04f4f); }
+  html.rosso .nastro { background: linear-gradient(180deg, #e87f7f 0 48%, #730b0b 50%, #ab2f2f); }
+</style>
+
+<script>
+  const fotoBlu = "{{ '/immagini/macvetro.jpg' | relative_url }}";
+  const fotoRossa = "{{ '/immagini/macvetrorosso.jpg' | relative_url }}";
+  const spot = document.querySelector('aside img');
+  const bottone = document.createElement('a');
+  bottone.href = '#';
+  document.querySelector('nav').appendChild(bottone);
+
+  function metti(rosso) {
+    document.documentElement.classList.toggle('rosso', rosso);
+    if (spot) spot.src = rosso ? fotoRossa : fotoBlu;
+    bottone.textContent = rosso ? '🔵 Tema blu' : '🔴 Tema rosso';
+    try { localStorage.setItem('colore', rosso ? 'rosso' : 'blu'); } catch (e) {}
+  }
+
+  bottone.onclick = e => {
+    e.preventDefault();
+    metti(!document.documentElement.classList.contains('rosso'));
+  };
+  let salvato;
+  try { salvato = localStorage.getItem('colore'); } catch (e) {}
+  metti(salvato === 'rosso');
+</script>
 </body>
 </html>
